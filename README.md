@@ -112,10 +112,11 @@ Open the folder in Android Studio, let Gradle sync, then press **Run ▶** on a 
 
 ---
 
-##  Credits & Attribution
+## Credits & Attribution
 
-- **Original project:** [**Knit**](https://github.com/getknit/knit) by its original developers, licensed under **GPL-3.0-or-later**. All credit for the base mesh-messaging architecture goes to them.
-- **Emergency-response extension** (SOS alerts, live location sharing, severity levels, emergency SMS): designed and implemented by [**Syed Sultan Mohiuddin Quadri**](https://github.com/SyedSultan0).
+- **Original project:** [**Knit**](https://github.com/getknit/knit), copyright © 2026 Jeffrey Walter Mixon, licensed under **GPL-3.0-or-later**. All credit for the base mesh-messaging architecture goes to the original author and contributors.
+- **Emergency-response extension** (SOS alerts, live location sharing, severity levels, emergency SMS): designed and implemented by [**Syed Sultan Mohiuddin Quadri**](https://github.com/SyedSultan0). This is a modified version of Knit; modifications made in December 2026.
+- **Third-party components:** Knit bundles open-source libraries, on-device moderation models and data files under their own licenses (Apache-2.0, MIT, BSD, Unicode License). See [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) for the full list.
 
 ---
 
