@@ -1,105 +1,135 @@
-# Offline Emergency Messaging System
+<div align="center">
 
-CBIT Hacktoberfest 2026 submission by **The Tarnished** (`HFT26-TEAM-5`).
+# 🛟 Lifeline Mesh
 
-This repository extends the official [Knit](https://github.com/getknit/knit) Android mesh messenger into an emergency-focused, offline-first communication system. The Android foundation is pinned to Knit `v2.10.0`; core communication is designed to work without cellular service, Internet access, cloud servers, or Google Play Services.
+### When the internet goes down, people still need to reach help.
 
-## Team information
+**An open-source emergency communication app for Android, extended from the open-source Knit mesh messenger.**
+SOS alerts · Emergency SMS · Live location · Severity-based triage. No internet, no servers, no accounts.
 
-| Attribute | Details |
-| --- | --- |
-| Event | CBIT Hacktoberfest 2026 |
-| Team | The Tarnished |
-| Team number | `TEAM-5` (`HFT26-TEAM-5`) |
-| Registration ID | `HFEST26-3EGXMFBJ` |
-| Domain | General Track |
-| Team leader | Syed Sultan Mohiuddin Quadri (syedsultan.dev@gmail.com) |
-| Institution | Nawab Shah Alam Khan College of Engineering and Technology |
+![Open Source](https://img.shields.io/badge/OPEN%20SOURCE-100%25-brightgreen?style=for-the-badge)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-### Team members
+![Wi-Fi Aware](https://img.shields.io/badge/Wi--Fi-Aware-1F6FEB)
+![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-0082FC?logo=bluetooth&logoColor=white)
+![Offline](https://img.shields.io/badge/Works-Fully%20Offline-orange)
+![Serverless](https://img.shields.io/badge/Servers-None-lightgrey)
 
-| # | Name | Email | Institution |
-| --- | --- | --- | --- |
-| 1 | Shaik Nizam Khizar | shaiknizamkhizer5606@gmail.com | Nawab Shah Alam Khan College of Engineering and Technology |
-| 2 | Mohammed Osman | mohdosman.cs@gmail.com | Muffakham Jah College of Engineering and Technology |
+</div>
 
-## Project mission
+---
 
-The project aims to provide reliable emergency communication when normal Internet and cellular networks are unavailable or unreliable. Planned emergency extensions include structured SOS messages, priority handling, evidence-based delivery states, explicit acknowledgements, optional location sharing, and an emergency-focused interface.
+## 🔓 Open Source. Open Source. Open Source.
 
-The imported Knit foundation already provides:
+**This is an open-source project, built on an open-source project, released as open source.**
 
-- Bluetooth Low Energy and Wi-Fi Aware peer discovery and communication.
-- Multi-hop mesh relaying with deduplication and hop limits.
-- Local persistence and delay-tolerant store-and-forward delivery.
-- Public, direct, and group conversations.
-- Signed message authentication and end-to-end encryption for supported private conversations.
-- Delivery receipts, attachments, optional location sharing, background service handling, and offline moderation.
+Lifeline Mesh is an **open-source enhancement** of **[Knit](https://github.com/getknit/knit)**, the free, open-source, offline mesh messenger created by the Knit developers. Knit is licensed under **GPL-3.0-or-later**, and so is this project. The full source code is public, free to use, free to study, and free to improve.
 
-Public Nearby messages are signed but are not confidential. Direct and group messages use Knit's encryption facilities. Emergency functionality must preserve this distinction honestly.
+I took Knit's open-source mesh foundation and **expanded it into an emergency-response tool**. Everything under **"What I Built"** below is my own work, contributed back to the open-source ecosystem.
 
-## Repository structure
+---
 
-```text
-app/                 Main Android application
-detekt-rules/        Knit-specific static-analysis rules
-docs/                Architecture, protocol, security, and subsystem documentation
-gradle/              Gradle wrapper and version catalog
-vectors/             Cross-platform protocol test vectors
-wear/                Optional Wear OS application
-watchface*/          Optional Wear OS watch faces
-AGENTS.md            CBIT and upstream engineering rules
-COPYING              GNU GPL v3-or-later licence text
-THIRD-PARTY-NOTICES.md
+## 🚀 What I Built
+
+Knit provides a powerful serverless mesh messenger. I extended it into a system designed for the worst moments, when people need to call for help and the network is gone.
+
+| | Feature | What it does |
+|---|---|---|
+| 🆘 | **One-tap SOS alerts** | Broadcasts a distress signal across the mesh to every reachable device, with no internet or account needed |
+| 📍 | **Live location sharing** | Attaches the sender's location to emergency alerts so responders know exactly where help is needed |
+| 🚦 | **Severity levels** | Every request carries an urgency level, so critical situations stand out from routine ones |
+| 📲 | **Emergency SMS** | Extends emergency alerts over SMS, so a call for help can reach people beyond the mesh when a cellular signal is available |
+
+**The idea:** most messaging apps assume a network exists. Lifeline Mesh assumes it's gone.
+
+---
+
+## 🌍 Why This Matters
+
+Floods, earthquakes, cyclones, power failures and crowded events all share one problem: **the moment people most need to communicate is the moment cell towers and internet fail.**
+
+Lifeline Mesh turns ordinary Android phones into a **self-organising, infrastructure-free emergency network**. Phones relay messages directly to each other, hop by hop, so every additional device extends the reach of the network.
+
+---
+
+## 🕸️ How It Works
+
+```
+ 📱 Phone A  ──────▶  📱 Phone B  ──────▶  📱 Phone C  ──────▶  🚑 Help
+ sends SOS +          relays               relays               receives alert
+ location +           (BLE + Wi-Fi         (BLE + Wi-Fi         with severity
+ severity             Aware)               Aware)               and location
 ```
 
-The application package and Knit architecture remain unchanged at this integration milestone.
+1. A user triggers an **SOS** and chooses a **severity level**.
+2. The app attaches the device's **location** and broadcasts the alert.
+3. Nearby phones **relay** it onward through the mesh, holding it until it can be delivered.
+4. Anyone in range sees the emergency alert with its **severity and origin**.
+5. Where cellular service is available, the alert can also go out by **emergency SMS**.
 
-## Build prerequisites
+---
 
-Knit `v2.10.0` uses a deliberately recent Android toolchain. Read `.agents/context/toolchain.md` before changing it.
+## 🧬 Built on Knit (inherited open-source foundation)
 
-- JDK 21
-- Android SDK platform and build-tools versions declared in `app/build.gradle.kts`
-- The repository's Gradle wrapper (`gradlew` / `gradlew.bat`)
+These capabilities come from the original open-source Knit project and make everything above possible:
 
-From PowerShell in `C:\HFT26-TEAM-5`, a future baseline build can be run with:
+- 📡 **Dual-radio mesh**: Wi-Fi Aware and Bluetooth LE running at the same time
+- 🔁 **Store-and-forward relay**: messages wait and deliver when a recipient comes back into range
+- 🔐 **End-to-end encryption**, with keys generated on-device
+- 🛡️ **On-device content moderation**, running fully offline
+- 🚫 **No Google Play Services, no accounts, no servers, no tracking**
+- 📲 **Offline app sharing**: pass the app to a nearby phone without an app store
 
-```powershell
-.\gradlew.bat :app:assembleDebug
+> Knit is the work of its original developers. Please [visit and support the original project](https://github.com/getknit/knit).
+
+---
+
+## ✨ Highlights
+
+- 🌐 **100% offline**: device-to-device communication only
+- ⚡ **Built for urgency**: SOS in one tap, severity visible at a glance
+- 🔓 **Open source end to end**: extends a real community project under its original license
+- 📱 **No SIM, data plan or sign-up needed** for mesh communication
+
+---
+
+## ⚙️ Getting Started
+
+**Requirements**
+- Android Studio (latest stable)
+- A **physical** Android device running **Android 10 (API 29) or newer** with Wi-Fi Aware and/or Bluetooth LE. Emulators can't test radios.
+- Two or more phones to see the mesh in action
+
+**Run it**
+
+```bash
+git clone https://github.com/SyedSultan0/Lifeline-Mesh.git
+cd KNIT-Offline-Emergency-Communication-Open-Source-enhancement-
 ```
 
-Unit tests can be run with:
+Open the folder in Android Studio, let Gradle sync, then press **Run ▶** on a connected device. Install on a second phone to test relaying.
 
-```powershell
-.\gradlew.bat :app:testDebugUnitTest
-```
+---
 
-No build or test result is claimed by this integration commit. Physical Android devices are required to validate real BLE, Wi-Fi Aware, and multi-hop behavior.
+##  Credits & Attribution
 
-## Contribution and submission workflow
+- **Original project:** [**Knit**](https://github.com/getknit/knit) by its original developers, licensed under **GPL-3.0-or-later**. All credit for the base mesh-messaging architecture goes to them.
+- **Emergency-response extension** (SOS alerts, live location sharing, severity levels, emergency SMS): designed and implemented by [**Syed Sultan Mohiuddin Quadri**](https://github.com/SyedSultan0).
 
-The official CBIT fork-and-pull-request workflow remains in effect:
+---
 
-1. Work in the team fork, not directly in the CBIT upstream repository.
-2. Develop on focused feature branches such as `feature/prototype`.
-3. Make small, descriptive commits and push them to the team fork.
-4. Merge reviewed work into the fork's `main` branch when it is ready for submission.
-5. Open the final submission pull request from the team fork's `main` branch to `cbitosc/HFT26-TEAM-5:main`.
-6. Include the solution overview, architecture and stack, setup instructions, demo video or deployment link, screenshots, and an honest implemented/tested/planned feature matrix.
+## 📄 License
 
-Suggested final pull-request title:
+This project is **open source** and licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**, the same license as the original Knit project. See the [`LICENSE`](LICENSE) file for the full text.
 
-```text
-[SUBMISSION] TEAM-5 - The Tarnished - Offline Emergency Messaging System
-```
+---
 
-Never force-push, commit credentials, or push directly to the CBIT upstream repository.
+<div align="center">
 
-## Attribution and licensing
+**Built by [Syed Sultan Mohiuddin Quadri](https://github.com/SyedSultan0)** · Hyderabad, India
+*Applied AI and systems engineer: building software that keeps working when conditions don't.*
 
-The Android foundation is derived from **Knit**, copyright © 2026 Jeffrey Walter Mixon and contributors. The imported baseline is the signed, annotated `v2.10.0` tag from `https://github.com/getknit/knit`.
+⭐ **Star this repo** if you believe emergency tools should be open source.
 
-Knit and this derivative are distributed under the **GNU General Public License, version 3 or later**. See [COPYING](COPYING). Third-party components and bundled data retain their original licences and notices; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), `third_party/`, and the relevant asset README files.
-
-Do not remove Knit attribution, copyright notices, licence files, source headers, or third-party notices.
+</div>
